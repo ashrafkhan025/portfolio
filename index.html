@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ashraf Khan • Portfolio</title>
+  <meta name="description" content="Ashraf Khan – Frontend & Android learner. Projects in HTML, CSS, JavaScript, React. Weather app, async/await demos, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --panel: #111318;
+      --panel-2:#0f1216;
+      --text: #e6e7ea;
+      --muted:#a9adb8;
+      --primary:#6ee7ff;
+      --accent:#9bffb3;
+      --ring: rgba(110, 231, 255, .35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    [data-theme="light"]{
+      --bg: #f7f8fb;
+      --panel:#ffffff;
+      --panel-2:#f0f2f7;
+      --text:#0c1118;
+      --muted:#4b5563;
+      --primary:#2563eb;
+      --accent:#10b981;
+      --ring: rgba(37, 99, 235, .25);
+      --shadow: 0 10px 30px rgba(2,6,23,.07);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:linear-gradient(180deg, var(--bg), var(--panel-2)); color:var(--text);
+      line-height:1.6; 
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(8px); background:color-mix(in oklab, var(--bg) 70%, transparent); border-bottom:1px solid color-mix(in oklab, var(--text) 15%, transparent)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .logo{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-weight:900; background:linear-gradient(135deg, var(--primary), var(--accent)); color:#081018; box-shadow:var(--shadow)}
+    .links{display:flex; gap:18px; align-items:center}
+    .links a{opacity:.85; font-weight:500}
+    .links a:hover{opacity:1}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; border:1px solid color-mix(in oklab, var(--text) 18%, transparent); background:linear-gradient(180deg, var(--panel), color-mix(in oklab, var(--panel) 85%, #000)); box-shadow:var(--shadow)}
+    .btn:focus{outline:2px solid var(--ring)}
+    .theme{cursor:pointer}
+    .menu{display:none}
+    @media (max-width:800px){
+      .links{display:none}
+      .menu{display:inline-flex}
+    }
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:32px; padding:48px 0 28px}
+    .hero h1{line-height:1.1; font-size: clamp(32px, 5vw, 54px); margin: 10px 0}
+    .kicker{font-weight:700; letter-spacing:.3px; color:var(--primary);}
+    .muted{color:var(--muted)}
+    .hero p{font-size: clamp(14px, 2.3vw, 18px)}
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .card{background:linear-gradient(180deg, var(--panel), var(--panel-2)); border:1px solid color-mix(in oklab, var(--text) 12%, transparent); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .hero .card{padding:18px}
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px}
+    .stat{padding:16px; text-align:center}
+    .stat .num{font-size:22px; font-weight:800}
+    .stat .lbl{font-size:12px; color:var(--muted)}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+
+    /* Section */
+    section{padding:28px 0}
+    .section-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
+    .section-title h2{font-size: clamp(22px, 3.2vw, 30px); margin:0}
+    .section-title .sub{color:var(--muted); font-size:14px}
+
+    /* Skills */
+    .chips{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{padding:8px 12px; border-radius:999px; border:1px solid color-mix(in oklab, var(--text) 14%, transparent); background:linear-gradient(180deg, var(--panel), color-mix(in oklab, var(--panel) 85%, #000)); font-size:14px}
+
+    /* Projects */
+    .filters{display:flex; gap:10px; flex-wrap:wrap; margin:8px 0 16px}
+    .filters .btn{padding:8px 12px}
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+    .project{overflow:hidden}
+    .project .thumb{aspect-ratio: 16/9; background:linear-gradient(135deg, color-mix(in oklab, var(--primary) 40%, transparent), color-mix(in oklab, var(--accent) 20%, transparent)); display:grid; place-items:center; font-weight:700; letter-spacing:.3px}
+    .project .content{padding:14px}
+    .project .tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .tag{font-size:12px; border:1px dashed color-mix(in oklab, var(--text) 18%, transparent); padding:4px 8px; border-radius:999px; color:var(--muted)}
+    .project .actions{display:flex; gap:8px; margin-top:10px}
+
+    /* About */
+    .about{display:grid; grid-template-columns: .9fr 1.1fr; gap:22px}
+    @media (max-width:900px){.about{grid-template-columns:1fr}}
+    .about .card{padding:18px}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns: 1fr 1fr; gap:18px}
+    @media (max-width:900px){.contact{grid-template-columns: 1fr}}
+    .input{padding:12px 14px; border-radius:12px; width:100%; border:1px solid color-mix(in oklab, var(--text) 12%, transparent); background:linear-gradient(180deg, var(--panel), var(--panel-2)); color:var(--text)}
+    textarea.input{min-height:120px; resize:vertical}
+
+    /* Footer */
+    footer{padding:26px 0 50px; color:var(--muted)}
+
+    /* Reveal */
+    .reveal{opacity:0; transform:translateY(12px); transition:opacity .5s ease, transform .5s ease}
+    .reveal.show{opacity:1; transform:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Home">
+        <span class="logo">AK</span>
+        <span>Ashraf Khan</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#resume" id="resumeLink">Download CV</a>
+        <button class="btn theme" id="themeBtn" title="Toggle theme">🌓</button>
+      </nav>
+      <div class="menu">
+        <button class="btn theme" id="themeBtnMobile" title="Toggle theme">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- Hero -->
+    <section class="hero reveal">
+      <div class="card">
+        <span class="kicker">Frontend & Android Learner</span>
+        <h1>Hi, I'm <span style="background:linear-gradient(135deg,var(--primary),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent">Ashraf Khan</span>.</h1>
+        <p class="muted">I build clean, responsive UIs and learn by shipping projects. Lately I've been exploring React, modern JavaScript (async/await, closures), APIs, and Android fundamentals (activities, intents, services, broadcast receivers, content providers).</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See my work</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+
+        <div class="stats">
+          <div class="card stat">
+            <div class="num" id="projCount">8+</div>
+            <div class="lbl">Mini projects</div>
+          </div>
+          <div class="card stat">
+            <div class="num">React & JS</div>
+            <div class="lbl">Learning focus</div>
+          </div>
+          <div class="card stat">
+            <div class="num">India</div>
+            <div class="lbl">Based in</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" aria-hidden="true">
+        <img alt="Decorative gradient" src="data:image/svg+xml;utf8, 
+        <svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'>
+          <defs>
+            <linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>
+              <stop offset='0%' stop-color='%236ee7ff'/>
+              <stop offset='100%' stop-color='%239bffb3'/>
+            </linearGradient>
+          </defs>
+          <rect rx='28' ry='28' width='760' height='560' x='20' y='20' fill='url(%23g)'/>
+        </svg>"/>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <span class="sub">Always learning. Always shipping.</span>
+      </div>
+      <div class="chips">
+        <span class="chip">HTML5</span>
+        <span class="chip">CSS3</span>
+        <span class="chip">JavaScript (ES6+)</span>
+        <span class="chip">React (basics)</span>
+        <span class="chip">Git & GitHub</span>
+        <span class="chip">Async/Await</span>
+        <span class="chip">Fetch API</span>
+        <span class="chip">Android fundamentals</span>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <div class="sub">Filter by type</div>
+      </div>
+      <div class="filters">
+        <button class="btn" data-filter="all">All</button>
+        <button class="btn" data-filter="web">Web</button>
+        <button class="btn" data-filter="react">React</button>
+        <button class="btn" data-filter="api">API</button>
+      </div>
+      <div class="grid" id="projectsGrid">
+        <!-- Weather App -->
+        <article class="card project" data-tags="web api">
+          <div class="thumb">Weather App</div>
+          <div class="content">
+            <h3>Weather App (Vanilla JS)</h3>
+            <p class="muted">Simple app that fetches current weather for a city using a weather API with <code>fetch</code> and <code>async/await</code>.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">API</span>
+            </div>
+            <div class="actions">
+              <a class="btn" href="#" target="_blank" rel="noreferrer">Live</a>
+              <a class="btn" href="#" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- React Mini Projects -->
+        <article class="card project" data-tags="react web">
+          <div class="thumb">React Basics</div>
+          <div class="content">
+            <h3>React Basics Projects (1–7)</h3>
+            <p class="muted">A collection of small React projects exploring components, props, state, effects, and routing basics.</p>
+            <div class="tags">
+              <span class="tag">React</span><span class="tag">Vite</span><span class="tag">JSX</span>
+            </div>
+            <div class="actions">
+              <a class="btn" href="#" target="_blank" rel="noreferrer">Live</a>
+              <a class="btn" href="#" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- Async/Await Demos -->
+        <article class="card project" data-tags="api web">
+          <div class="thumb">Async/Await</div>
+          <div class="content">
+            <h3>API Playground & Async/Await Demos</h3>
+            <p class="muted">Hands-on snippets demonstrating promises, <code>async/await</code>, error handling, and request timing.</p>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">API</span>
+            </div>
+            <div class="actions">
+              <a class="btn" href="#" target="_blank" rel="noreferrer">Live</a>
+              <a class="btn" href="#" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- Portfolio -->
+        <article class="card project" data-tags="web">
+          <div class="thumb">This Site</div>
+          <div class="content">
+            <h3>Portfolio (HTML/CSS/JS)</h3>
+            <p class="muted">You’re looking at it! Built with semantic HTML, modern CSS, and vanilla JS (no frameworks).</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            </div>
+            <div class="actions">
+              <a class="btn" href="#home">Top</a>
+              <a class="btn" href="#" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="reveal">
+      <div class="section-title">
+        <h2>About</h2>
+        <span class="sub">A little bit about me</span>
+      </div>
+      <div class="about">
+        <div class="card">
+          <h3 style="margin-top:0">Who I am</h3>
+          <p>I’m Ashraf Khan, a developer from India focused on frontend development and Android fundamentals. I learn by building and I enjoy breaking problems into tiny, shippable tasks. Recent topics: React components & state, Git basics, fetch & APIs, and Android components like activities, fragments, services, intents, broadcast receivers, and content providers.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">How I work</h3>
+          <ul>
+            <li>Start small → iterate fast → polish</li>
+            <li>Readable code, meaningful names, simple folders</li>
+            <li>Keyboard-driven workflow, Git for versioning</li>
+            <li>Write notes, summarize learnings after each project</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <span class="sub">Let's build something</span>
+      </div>
+      <div class="contact">
+        <form class="card" onsubmit="sendEmail(event)">
+          <div style="padding:18px">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+              <input class="input" name="name" placeholder="Your name" required />
+              <input class="input" name="email" type="email" placeholder="Your email" required />
+            </div>
+            <div style="margin-top:12px">
+              <textarea class="input" name="message" placeholder="Your message" required></textarea>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+              <button class="btn" type="submit">Send</button>
+              <span class="muted">or email me at <a href="mailto:ashraf@example.com">ashraf@example.com</a></span>
+            </div>
+          </div>
+        </form>
+        <div class="card" style="padding:18px">
+          <h3 style="margin-top:0">Links</h3>
+          <p class="muted">These are placeholders — swap in your real links.</p>
+          <div class="chips">
+            <a class="chip" href="https://github.com/your-username" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="chip" href="https://www.linkedin.com/in/your-username" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="chip" href="https://x.com/your-username" target="_blank" rel="noreferrer">X/Twitter</a>
+            <a class="chip" href="https://ashraf.dev" target="_blank" rel="noreferrer">Website</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="year"></span> Ashraf Khan. Built with ♥ using HTML/CSS/JS.</div>
+      <div style="display:flex; gap:10px">
+        <a class="chip" href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ————— Theme Toggle —————
+    const root = document.documentElement;
+    const themeBtns = [document.getElementById('themeBtn'), document.getElementById('themeBtnMobile')].filter(Boolean);
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme){
+      root.setAttribute('data-theme', savedTheme);
+    }
+    themeBtns.forEach(btn => btn.addEventListener('click', () => {
+      const cur = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', cur);
+      localStorage.setItem('theme', cur);
+    }));
+
+    // ————— Year + simple counters —————
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ————— Filter Projects —————
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const cards = [...document.querySelectorAll('.project')];
+    filterButtons.forEach(btn => btn.addEventListener('click', () => {
+      const f = btn.getAttribute('data-filter');
+      cards.forEach(card => {
+        const tags = card.getAttribute('data-tags');
+        const show = f === 'all' || tags.includes(f);
+        card.style.display = show ? '' : 'none';
+      });
+      // Update visible count
+      const count = cards.filter(c => c.style.display !== 'none').length;
+      document.getElementById('projCount').textContent = count + (count >= 8 ? '+' : '');
+    }));
+
+    // ————— Reveal on scroll —————
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      })
+    }, {threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // ————— Resume link placeholder —————
+    document.getElementById('resumeLink').addEventListener('click', (e)=>{
+      // Replace with your actual PDF link
+      const url = '#';
+      if(url === '#'){
+        e.preventDefault();
+        alert('Add your resume PDF link to the Download CV button.');
+      }
+    });
+
+    // ————— Contact form —————
+    function sendEmail(ev){
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const name = encodeURIComponent(fd.get('name'));
+      const email = encodeURIComponent(fd.get('email'));
+      const message = encodeURIComponent(fd.get('message'));
+      window.location.href = `mailto:ashraf@example.com?subject=Portfolio%20Inquiry%20from%20${name}&body=${message}%0A%0AReply%20to:%20${email}`;
+    }
+  </script>
+</body>
+</html>
